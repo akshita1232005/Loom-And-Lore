@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Loom & Lore — a demo home decor and handcrafted goods store.">
+  <title>Loom & Lore | Handcrafted Home Decor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">Thoughtful pieces, made to make a home feel like yours.</div>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-mark">L</span><span>LOOM <i>&</i> LORE<small>HOME • HANDMADE • HEARTFELT</small></span></a>
+    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="#home">Home</a><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#craft">Craft & Care</a>
+    </nav>
+    <button class="cart-button" id="openCart">Bag <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">THE ART OF SLOW LIVING</p>
+        <h1>Make room for<br><em>meaningful</em things.</h1>
+        <p class="hero-text">Discover soulful home accents and handcrafted treasures that bring warmth, texture and a little story to every corner.</p>
+        <a class="button button-dark" href="#shop">Explore the collection <span>↗</span></a>
+        <div class="hero-note"><span>✳</span> Small details. Lasting charm.</div>
+      </div>
+      <div class="hero-image-wrap">
+        <img class="hero-image" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85" alt="Warm neutral living room with thoughtful home decor">
+        <div class="image-stamp">MADE WITH<br>INTENTION</div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div><b>✳</b><span>Thoughtful design</span></div><div><b>✳</b><span>Craft-inspired finds</span></div><div><b>✳</b><span>Made for everyday living</span></div>
+    </section>
+
+    <section class="section shop-section" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE LITTLE THINGS</p><h2>Find your <em>favourite</em> corner.</h2></div>
+        <p>Decor with character, crafted details and natural textures.</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="All">All pieces</button>
+        <button class="filter" data-category="Decor">Home decor</button>
+        <button class="filter" data-category="Textiles">Textiles</button>
+        <button class="filter" data-category="Handicrafts">Handicrafts</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="story-section" id="story">
+      <div class="story-image">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85" alt="Warm, curated home interior">
+      </div>
+      <div class="story-copy">
+        <p class="eyebrow">A HOME WITH A STORY</p>
+        <h2>Not just objects.<br><em>Little pieces of joy.</em></h2>
+        <p>Loom & Lore is a fictional demo store celebrating the beauty of handcrafted-inspired home accents. From earthy textures to thoughtful finishing touches, every piece is selected to help a space feel personal.</p>
+        <a href="#craft" class="text-link">Discover our approach ↗</a>
+      </div>
+    </section>
+
+    <section class="craft-section" id="craft">
+      <p class="eyebrow">THE DETAILS MATTER</p>
+      <h2>Rooted in craft.<br><em>Made for your everyday.</em></h2>
+      <div class="craft-cards">
+        <article><span>01</span><h3>Natural textures</h3><p>Warm materials and tactile finishes that bring depth to your space.</p></article>
+        <article><span>02</span><h3>Thoughtful styling</h3><p>Easy-to-love pieces designed to sit beautifully in everyday homes.</p></article>
+        <article><span>03</span><h3>Gifting with meaning</h3><p>Distinctive little finds for housewarmings, celebrations and just because.</p></article>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div><p class="eyebrow">A NOTE FROM US</p><h2>Make yourself at home.</h2><p>Get a little inspiration for thoughtful spaces and handmade living.</p></div>
+      <form id="newsletterForm"><input type="email" placeholder="Your email address" required><button class="button button-dark">Join the list ↗</button></form>
+      <p class="form-note" id="newsletterNote" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">L</span><span>LOOM <i>&</i> LORE<small>HOME • HANDMADE • HEARTFELT</small></span></a><p>A demo storefront concept for home decor & handicrafts.</p><span>© 2026 Loom & Lore · Demo project</span></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
+    <div class="cart-head"><h2>Your bag <span id="drawerCount">(0)</span></h2><button id="closeCart" aria-label="Close cart">✕</button></div>
+    <div class="cart-items" id="cartItems"><p class="empty-cart">Your bag is waiting for something lovely.</p></div>
+    <div class="cart-bottom"><div class="cart-total"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div><button class="button button-dark checkout" id="checkout">Continue to demo checkout ↗</button><small>Demo only — no real payment will be collected.</small></div>
+  </aside>
+
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="checkout-modal">
+      <button class="modal-close" id="closeModal" aria-label="Close">✕</button>
+      <p class="eyebrow">JUST ONE MORE STEP</p><h2>Demo checkout</h2>
+      <p class="modal-intro">This is a portfolio demonstration. Enter any sample details to see the order confirmation. No payment is processed.</p>
+      <form id="checkoutForm">
+        <label>Full name<input required placeholder="Your name"></label>
+        <label>Email address<input required type="email" placeholder="you@example.com"></label>
+        <label>Delivery address<textarea required rows="2" placeholder="Street, city, PIN code"></textarea></label>
+        <label>Demo payment method<select><option>Cash on delivery (demo)</option><option>UPI (demo only)</option><option>Card (demo only)</option></select></label>
+        <button class="button button-dark" type="submit">Place demo order ↗</button>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
